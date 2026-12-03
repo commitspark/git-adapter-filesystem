@@ -1,5 +1,6 @@
 import {
   Commit,
+  CommitAuthor,
   CommitDraft,
   Entry,
   EntryHash,
@@ -271,6 +272,7 @@ export const createCommit = async (
     cwd,
     commitDraft.parentSha,
     message,
+    commitDraft.author,
     changes,
   )
 
@@ -316,6 +318,7 @@ const createCommitObject = async (
   cwd: string,
   parentSha: string,
   message: string,
+  author: CommitAuthor | undefined,
   changes: FileChange[],
 ): Promise<string> => {
   const temporaryFolder = await fs.mkdtemp(
@@ -387,6 +390,10 @@ const createCommitObject = async (
       // a message passed as separate value of `-m` is never interpreted as an option
       ['commit-tree', treeHash, '-p', parentSha, '-m', message],
       cwd,
+      // the committer stays the identity configured for Git
+      author === undefined
+        ? undefined
+        : { GIT_AUTHOR_NAME: author.name, GIT_AUTHOR_EMAIL: author.email },
     )
   } finally {
     await fs.rm(temporaryFolder, { recursive: true, force: true })

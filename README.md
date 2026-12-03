@@ -51,6 +51,12 @@ To make this check atomic, the commit is assembled in a temporary index with Git
 `git update-ref <branch> <new> <parentSha>`, which only succeeds if the branch still points to `parentSha`. Only
 afterwards are the changed entry files written to the working tree and the index.
 
+## Commit author
+
+If `commitDraft.author` is set, it is passed to `git commit-tree` as `GIT_AUTHOR_NAME` and `GIT_AUTHOR_EMAIL`, so that
+it is recorded as the author of the commit, while the identity configured for Git (`user.name`/`user.email`) stays the
+committer.
+
 ## Limitations
 
 - When committing to a branch, the branch must already be checked out in the filesystem
