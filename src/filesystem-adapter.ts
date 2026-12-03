@@ -7,7 +7,6 @@ import {
   ErrorCode,
   GitAdapterError,
   isHiddenPath,
-  validateCommitAuthor,
   validateEntryId,
 } from '@commitspark/git-adapter'
 import { FilesystemRepositoryOptions } from './index.ts'
@@ -229,10 +228,6 @@ export const createCommit = async (
   gitRepositoryOptions: FilesystemRepositoryOptions,
   commitDraft: CommitDraft,
 ): Promise<Commit> => {
-  // like the other adapters, reject an invalid author before any other check
-  if (commitDraft.author !== undefined) {
-    validateCommitAuthor(commitDraft.author)
-  }
   const cwd = await getRepositoryDirectory()
   const pathEntryFolder = getPathEntryFolder(gitRepositoryOptions)
 

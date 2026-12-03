@@ -506,20 +506,6 @@ describe('Writing', () => {
       expect(mockedFs.writeFile).not.toHaveBeenCalled()
     })
 
-    it('should throw GitAdapterError with BAD_REQUEST before calling git for an invalid author', async () => {
-      mockCommittingGit()
-
-      await expect(
-        createAdapter({}).createCommit({
-          ...createDraft([
-            { id: 'a', metadata: { type: 'A' }, data: {}, deletion: false },
-          ]),
-          author: { name: 'Jane <jane@example.com>', email: 'x@example.com' },
-        }),
-      ).rejects.toMatchObject({ code: ErrorCode.BAD_REQUEST })
-      expect(getGitCalls()).toEqual([])
-    })
-
     it.each([
       '../escaped',
       'nested/../../escaped',
