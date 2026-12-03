@@ -229,6 +229,10 @@ export const createCommit = async (
   gitRepositoryOptions: FilesystemRepositoryOptions,
   commitDraft: CommitDraft,
 ): Promise<Commit> => {
+  // like the other adapters, reject an invalid author before any other check
+  if (commitDraft.author !== undefined) {
+    validateCommitAuthor(commitDraft.author)
+  }
   const cwd = await getRepositoryDirectory()
   const pathEntryFolder = getPathEntryFolder(gitRepositoryOptions)
 
@@ -244,10 +248,7 @@ export const createCommit = async (
   // fail early without creating any objects; the atomic check happens when moving the branch
   await assertBranchHasNotMoved(cwd, commitDraft)
 
-  // validate author and all entries before writing any of them
-  if (commitDraft.author !== undefined) {
-    validateCommitAuthor(commitDraft.author)
-  }
+  // validate all entries before writing any of them
   commitDraft.entries.forEach((entryDraft) => validateEntryId(entryDraft.id))
   const absolutePathEntryFolder = path.resolve(cwd, pathEntryFolder)
   for (const entryDraft of commitDraft.entries) {
