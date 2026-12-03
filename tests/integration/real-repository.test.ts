@@ -144,6 +144,33 @@ describe('Writing to a real repository', () => {
     )
   })
 
+  it('should record the author of a commit draft as author and keep the configured identity as committer', async () => {
+    await createAdapter({}).createCommit({
+      ref: 'main',
+      parentSha: git('rev-parse', 'HEAD'),
+      message: 'Change entry',
+      author: { name: 'Jane Doe', email: 'jane@example.com' },
+      entries: [{ id: 'a', metadata: { type: 'A' }, data: {}, deletion: true }],
+    })
+
+    expect(git('log', '-1', '--format=%an <%ae>|%cn <%ce>|%B')).toEqual(
+      'Jane Doe <jane@example.com>|Test <test@example.com>|Change entry',
+    )
+  })
+
+  it('should record the configured identity as author if a commit draft has no author', async () => {
+    await createAdapter({}).createCommit({
+      ref: 'main',
+      parentSha: git('rev-parse', 'HEAD'),
+      message: 'Change entry',
+      entries: [{ id: 'a', metadata: { type: 'A' }, data: {}, deletion: true }],
+    })
+
+    expect(git('log', '-1', '--format=%an <%ae>|%cn <%ce>')).toEqual(
+      'Test <test@example.com>|Test <test@example.com>',
+    )
+  })
+
   it('should throw GitAdapterError with CONFLICT and leave the branch unchanged when the parent is outdated', async () => {
     const parentSha = git('rev-parse', 'HEAD')
     writeFile('commitspark/entries/b.yaml', 'metadata:\n  type: B\ndata: {}\n')
