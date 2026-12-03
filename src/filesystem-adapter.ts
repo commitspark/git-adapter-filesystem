@@ -390,7 +390,6 @@ const createCommitObject = async (
       // a message passed as separate value of `-m` is never interpreted as an option
       ['commit-tree', treeHash, '-p', parentSha, '-m', message],
       cwd,
-      // the committer stays the identity configured for Git
       author === undefined
         ? undefined
         : { GIT_AUTHOR_NAME: author.name, GIT_AUTHOR_EMAIL: author.email },
