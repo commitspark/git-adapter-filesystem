@@ -53,8 +53,9 @@ afterwards are the changed entry files written to the working tree and the index
 
 ## Commit author
 
-If `commitDraft.author` is set, it is recorded as the author of the commit, while the identity configured for Git
-(`user.name`/`user.email`) stays the committer.
+If `commitDraft.author` is set, it is passed to `git commit-tree` as `GIT_AUTHOR_NAME` and `GIT_AUTHOR_EMAIL`, so that
+it is recorded as the author of the commit, while the identity configured for Git (`user.name`/`user.email`) stays the
+committer.
 
 ## Limitations
 
