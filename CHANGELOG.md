@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Record field `author` of a commit draft as author of the commit, so that the person who made a change is recorded
+- Record field `author` of a commit draft as the author of the commit, so that the person who made a change is recorded
   while the configured Git identity stays the committer
 
 ## [2.0.0-beta.4] - 2026-11-26
