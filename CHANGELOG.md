@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Record field `author` of a commit draft as the author of the commit, so that the person who made a change is recorded
   while the configured Git identity stays the committer
 
+### Changed
+
+- Declare `@commitspark/git-adapter` as peer dependency instead of dependency, so that a project installs a single copy
+  shared with the Commitspark GraphQL API and incompatible versions fail at installation
+
 ## [2.0.0-beta.4] - 2026-11-26
 
 ### Added
