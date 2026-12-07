@@ -44,11 +44,14 @@
     "format": "prettier --write \"src/**/*.ts\" \"tests/**/*.ts\""
   },
   "dependencies": {
-    "@commitspark/git-adapter": "^2.0.0-beta.10",
     "yaml": "^2.0.0"
+  },
+  "peerDependencies": {
+    "@commitspark/git-adapter": "^2.0.0-beta.10"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
+    "@commitspark/git-adapter": "^2.0.0-beta.10",
     "@types/jest": "^30.0.0",
     "@types/node": "^22.14.0",
     "eslint": "^9.24.0",
